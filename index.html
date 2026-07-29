@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://hexreceipt.com/">
+  <title>Hexreceipt — Every receipt, ready for tax time</title>
+  <meta name="description" content="Hexreceipt captures your receipts and invoices, sorts them the ATO way, and hands your accountant a tidy year-end bundle. Private by design: your data never leaves your iCloud.">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:title" content="Hexreceipt — Every receipt, ready for tax time">
+  <meta property="og:description" content="Snap receipts as they come in, sorted the ATO way, then export a tidy year-end submission for your accountant. Private by design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hexreceipt.com/">
+  <meta property="og:image" content="https://hexreceipt.github.io/images/icon-256.png">
+  <meta name="theme-color" content="#9a3412">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #c2410c;
+      --rule: #e5e5ea;
+      --card: #f5f5f7;
+      --frame: #1c1c1e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --fg: #f5f5f7;
+        --muted: #98989d;
+        --accent: #fb923c;
+        --rule: #2c2c2e;
+        --card: #1c1c1e;
+        --frame: #2c2c2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      /* On-brand: the docket's terracotta rim warming into printed gold. */
+      background: linear-gradient(160deg, #7c2d12 0%, #c2410c 48%, #d97706 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 64px 24px 0;
+      overflow: hidden;
+    }
+    .hero .icon {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .hero .tagline {
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      color: rgba(255,255,255,0.92);
+      margin: 0 auto 10px;
+      max-width: 620px;
+      font-weight: 500;
+    }
+    .hero .sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      margin: 0 auto 30px;
+      max-width: 560px;
+    }
+
+    /* App Store button */
+    .appstore {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #000;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 13px;
+      padding: 11px 20px 11px 18px;
+      font-size: 1rem;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .appstore:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.92; }
+    .appstore svg { width: 26px; height: 26px; flex: none; }
+    .appstore .small { font-size: 0.7rem; line-height: 1; opacity: 0.85; display: block; margin-bottom: 3px; }
+    .appstore .big { font-size: 1.18rem; line-height: 1; font-weight: 600; display: block; }
+    .soon {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .hero-shot-wrap { margin-top: 52px; }
+
+    /* ---------- Phone frame ---------- */
+    .phone {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      border-radius: 38px;
+      background: var(--frame);
+      padding: 10px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.28);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      border-radius: 30px;
+    }
+    .hero .phone { box-shadow: 0 30px 80px rgba(0,0,0,0.45); margin-bottom: -60px; }
+
+    /* ---------- Feature rows ---------- */
+    .features { padding: 110px 0 40px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      padding: 56px 0;
+    }
+    .row:not(:last-child) { border-bottom: 1px solid var(--rule); }
+    .row.reverse .copy { order: 2; }
+    .row.reverse .art { order: 1; }
+    .row .art { display: flex; justify-content: center; }
+    .row .art .phone { max-width: 270px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .row h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 14px;
+    }
+    .row p { color: var(--muted); margin: 0 0 16px; font-size: 1.06rem; }
+    .row ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .row li { margin-bottom: 8px; }
+
+    /* ---------- Privacy band ---------- */
+    .privacy-band {
+      background: var(--card);
+      text-align: center;
+      padding: 72px 24px;
+      margin-top: 40px;
+    }
+    .privacy-band h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 16px; letter-spacing: -0.01em; }
+    .privacy-band p { color: var(--muted); max-width: 640px; margin: 0 auto 14px; font-size: 1.08rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* ---------- Final CTA ---------- */
+    .cta { text-align: center; padding: 80px 24px 90px; }
+    .cta h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 24px; letter-spacing: -0.01em; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer nav { margin-bottom: 14px; }
+    footer nav a { color: var(--muted); margin: 0 12px; }
+
+    @media (max-width: 760px) {
+      .row { grid-template-columns: 1fr; gap: 30px; text-align: center; padding: 48px 0; }
+      .row.reverse .copy, .row.reverse .art { order: initial; }
+      .row ul { display: inline-block; text-align: left; }
+      .features { padding: 96px 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <img class="icon" src="images/icon-256.png" alt="Hexreceipt app icon" width="96" height="96">
+    <h1>Hexreceipt</h1>
+    <p class="tagline">Every receipt, ready for tax time.</p>
+    <p class="sub">Snap your receipts and invoices as they come in — sorted the ATO way — then hand your accountant a tidy year-end bundle.</p>
+
+    <!-- Not on the App Store yet. On release, swap this pill for the .appstore
+         button (see the CTA at the foot of the page for the markup). -->
+    <span class="soon">Coming soon to the App Store</span>
+
+    <div class="hero-shot-wrap">
+      <div class="phone">
+        <img src="images/screen-dashboard.png" alt="Hexreceipt dashboard showing the financial-year total and a breakdown by category">
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ FEATURES ============ -->
+  <main class="wrap features">
+
+    <section class="row">
+      <div class="copy">
+        <p class="eyebrow">Capture in seconds</p>
+        <h2>Snap it, and it's filed.</h2>
+        <p>Scan a paper receipt with the camera, import a PDF, or add a photo you already have. Scanning reads the supplier, amount and date for you — just check and save.</p>
+        <p>Got the invoice by email? Share it straight into Hexreceipt from Mail or Files, and pick up the details later.</p>
+      </div>
+      <div class="art">
+        <div class="phone"><img src="images/screen-capture.png" alt="A scanned receipt with its supplier, amount and date filled in automatically"></div>
+      </div>
+    </section>
+
+    <section class="row reverse">
+      <div class="copy">
+        <p class="eyebrow">Sorted the ATO way</p>
+        <h2>Every receipt, in the right bucket.</h2>
+        <p>Categories map to the ATO's deduction labels (D1–D10), so your records line up with the return. Hexreceipt even suggests a category from how you filed that supplier before.</p>
+        <ul>
+          <li>Set a work-use % and see the deductible amount update live.</li>
+          <li>Mark a receipt "not claimable" after accountant feedback — it stays on record but drops out of your totals, and reminds you next year.</li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="phone"><img src="images/screen-receipt.png" alt="A receipt with its category, work-use percentage and deductible amount"></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="copy">
+        <p class="eyebrow">Never miss a month</p>
+        <h2>Recurring bills, tracked all year.</h2>
+        <p>Mobile, internet, gas, electricity — group each as a recurring bill and Hexreceipt shows the whole year at a glance. A twelve-month strip fills in as you go, and flags any month you're missing, so you never under-claim.</p>
+        <p>Tap a gap to add that month's bill, pre-filled from the series.</p>
+      </div>
+      <div class="art">
+        <div class="phone"><img src="images/screen-recurring.png" alt="A recurring bill showing a twelve-month completeness strip with one month missing"></div>
+      </div>
+    </section>
+
+    <section class="row reverse">
+      <div class="copy">
+        <p class="eyebrow">All in one place</p>
+        <h2>Every receipt, one tidy list.</h2>
+        <p>Browse everything in one place — filter by financial year or category, and find any supplier in a tap. Receipts with no evidence attached are flagged, so the ones an auditor would question never hide in the pile.</p>
+        <ul>
+          <li>Reminders as 30 June approaches, to capture any outstanding bills.</li>
+          <li>A nudge on 1 July, when it's time to generate your submission.</li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="phone"><img src="images/screen-alerts.png" alt="The receipts list, filterable by financial year and category"></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="copy">
+        <p class="eyebrow">At tax time</p>
+        <h2>One tap, ready for your accountant.</h2>
+        <p>Generate a complete year-end submission: a deductions spreadsheet, a per-category summary, and every receipt's evidence — all organised into neat per-category folders and zipped, ready to email or drop in a shared folder.</p>
+        <p>Capturing and organising is free all year; a one-time Pro unlock generates the submission.</p>
+      </div>
+      <div class="art">
+        <div class="phone"><img src="images/screen-submission.png" alt="Generating a year-end submission bundle to share"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="privacy-band">
+    <div class="wrap">
+      <h2>Private by design.</h2>
+      <p>Hexreceipt has no server of its own. Your receipts and their images live only on your devices and in your own private iCloud — the developer never sees your data. No account to create, no tracking, no ads. Export a full backup any time; it's your data to keep.</p>
+      <div class="pills">
+        <span class="pill">No account</span>
+        <span class="pill">No tracking</span>
+        <span class="pill">No ads</span>
+        <span class="pill">Your own iCloud</span>
+        <span class="pill">Optional Face ID lock</span>
+        <span class="pill">Full backups</span>
+      </div>
+      <p style="margin-top:26px"><a href="privacy.html">Read the full privacy policy →</a></p>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta">
+    <h2>Get ready for tax time.</h2>
+    <span class="soon">Coming soon to the App Store</span>
+
+    <!-- On release, replace the pill above with this (fill in the App Store id):
+    <a class="appstore" href="https://apps.apple.com/app/hexreceipt/idXXXXXXXXXX" aria-label="Download Hexreceipt on the App Store">
+      <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      <span><span class="small">Download on the</span><span class="big">App Store</span></span>
+    </a>
+    -->
+  </section>
+
+  <footer>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:longing-fades.9q@icloud.com">Support</a>
+    </nav>
+    © 2026 Hexreceipt
+  </footer>
+
+</body>
+</html>
