@@ -166,6 +166,25 @@
     .row ul { margin: 0; padding-left: 20px; color: var(--muted); }
     .row li { margin-bottom: 8px; }
 
+    /* ---------- iPad showcase ---------- */
+    .ipad-showcase {
+      text-align: center;
+      padding: 84px 24px;
+      border-top: 1px solid var(--rule);
+    }
+    .ipad-showcase h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 16px; letter-spacing: -0.01em; }
+    .ipad-showcase p { color: var(--muted); max-width: 620px; margin: 0 auto 36px; font-size: 1.06rem; }
+    .tablet {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      border-radius: 26px;
+      background: var(--frame);
+      padding: 14px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+    }
+    .tablet img { display: block; width: 100%; border-radius: 16px; }
+
     /* ---------- Privacy band ---------- */
     .privacy-band {
       background: var(--card);
@@ -326,6 +345,18 @@
     </section>
 
   </main>
+
+  <!-- ============ IPAD ============ -->
+  <section class="ipad-showcase">
+    <div class="wrap">
+      <p class="eyebrow">iPhone &amp; iPad</p>
+      <h2>Roomier on iPad.</h2>
+      <p>Hexreceipt is one universal app — the same private, on-device receipts, with a roomier iPad layout that makes the most of the bigger screen, so your dashboard, receipts and recurring bills are a tap apart.</p>
+      <div class="tablet">
+        <img src="images/screen-ipad.png" alt="Hexreceipt running on iPad, showing the financial-year dashboard on the larger screen" width="1120" height="1493">
+      </div>
+    </div>
+  </section>
 
   <!-- ============ PRIVACY ============ -->
   <section class="privacy-band">
