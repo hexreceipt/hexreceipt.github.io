@@ -8,6 +8,8 @@
   <meta name="description" content="Privacy policy for the Hexreceipt app. Your receipts stay in your own iCloud and are never sent to the developer.">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="menu.css">
+  <script src="menu.js" defer></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -39,7 +41,7 @@
     main {
       max-width: 720px;
       margin: 0 auto;
-      padding: 56px 0 80px;
+      padding: 72px 0 80px;
     }
     header { margin-bottom: 40px; }
     h1 {
@@ -79,6 +81,16 @@
   </style>
 </head>
 <body>
+  <details class="site-menu">
+    <summary aria-label="Menu"><svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></summary>
+    <nav aria-label="Site">
+      <a href="./">Home</a>
+      <a href="car-logbook/">Car logbook guide</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <hr>
+      <a class="quiet" href="mailto:longing-fades.9q@icloud.com">Support</a>
+    </nav>
+  </details>
   <main>
     <header>
       <p style="margin:0 0 18px"><a href="index.html" style="font-size:0.95rem">← Hexreceipt home</a></p>

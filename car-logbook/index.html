@@ -31,6 +31,8 @@
   }
   </script>
 
+  <link rel="stylesheet" href="../menu.css">
+  <script src="../menu.js" defer></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -64,7 +66,7 @@
     .band {
       background: linear-gradient(160deg, #7c2d12 0%, #c2410c 48%, #d97706 100%);
       color: #ffffff;
-      padding: 28px 20px 52px;
+      padding: 72px 20px 52px;
     }
     .band .inner { max-width: 720px; margin: 0 auto; }
     .home {
@@ -158,6 +160,16 @@
   </style>
 </head>
 <body>
+  <details class="site-menu">
+    <summary aria-label="Menu"><svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></summary>
+    <nav aria-label="Site">
+      <a href="../">Home</a>
+      <a href="./" aria-current="page">Car logbook guide</a>
+      <a href="../privacy.html">Privacy</a>
+      <hr>
+      <a class="quiet" href="mailto:longing-fades.9q@icloud.com">Support</a>
+    </nav>
+  </details>
 
   <header class="band">
     <div class="inner">
