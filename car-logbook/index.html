@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://hexreceipt.com/car-logbook/">
+  <title>How to keep an ATO car logbook | Hexreceipt</title>
+  <meta name="description" content="A plain guide to the ATO's 12-week car logbook: what to record, how to work out your business-use percentage, how long it lasts, and when cents per km is the simpler choice.">
+
+  <meta property="og:title" content="How to keep an ATO car logbook">
+  <meta property="og:description" content="What to record in your 12-week logbook, how to work out your business-use percentage, and how it compares with cents per km.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hexreceipt.com/car-logbook/">
+  <meta property="og:image" content="https://hexreceipt.github.io/images/icon-256.png">
+  <meta name="theme-color" content="#9a3412">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to keep an ATO car logbook",
+    "description": "What to record in your 12-week logbook, how to work out your business-use percentage, how long it lasts, and how it compares with cents per km.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "mainEntityOfPage": "https://hexreceipt.com/car-logbook/",
+    "publisher": { "@type": "Organization", "name": "Hexreceipt", "url": "https://hexreceipt.com/" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #c2410c;
+      --rule: #e5e5ea;
+      --card: #f5f5f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --fg: #f5f5f7;
+        --muted: #98989d;
+        --accent: #fb923c;
+        --rule: #2c2c2e;
+        --card: #1c1c1e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+
+    /* Same terracotta band as the home page hero, kept short for an article. */
+    .band {
+      background: linear-gradient(160deg, #7c2d12 0%, #c2410c 48%, #d97706 100%);
+      color: #ffffff;
+      padding: 28px 20px 52px;
+    }
+    .band .inner { max-width: 720px; margin: 0 auto; }
+    .home {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #ffffff; text-decoration: none; font-weight: 600;
+      margin-bottom: 40px;
+    }
+    .home img { width: 32px; height: 32px; border-radius: 8px; }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 0.06em;
+      font-size: 0.8rem; font-weight: 600; margin: 0 0 10px;
+      color: rgba(255,255,255,0.8);
+    }
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 2.9rem);
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin: 0 0 16px; text-wrap: balance;
+    }
+    .lede { font-size: 1.18rem; color: rgba(255,255,255,0.9); margin: 0; max-width: 620px; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 44px 20px 40px; }
+    h2 {
+      font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.01em;
+      margin: 48px 0 12px; text-wrap: balance;
+    }
+    h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+    p { margin: 0 0 16px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .muted { color: var(--muted); }
+
+    .summary {
+      background: var(--card); border-radius: 16px;
+      padding: 20px 22px; margin: 0 0 8px;
+    }
+    .summary p:last-child, .summary ul:last-child { margin-bottom: 0; }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.97rem; min-width: 480px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+    th { font-weight: 600; }
+    thead th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num { font-variant-numeric: tabular-nums; }
+
+    .worked {
+      border: 1px solid var(--rule); border-radius: 16px;
+      padding: 18px 22px; margin: 0 0 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .worked .line { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+    .worked .line.total { border-top: 1px solid var(--rule); margin-top: 6px; padding-top: 10px; font-weight: 600; }
+
+    .app {
+      background: var(--card); border-radius: 20px;
+      padding: 26px 24px; margin: 52px 0 16px;
+    }
+    .app h2 { margin-top: 0; }
+    .appstore {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #000; color: #fff; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 13px;
+      padding: 11px 20px 11px 18px; margin-top: 6px;
+    }
+    .appstore:hover, .appstore:focus-visible { opacity: 0.9; }
+    .appstore svg { width: 26px; height: 26px; flex: none; }
+    .appstore .small { font-size: 0.7rem; line-height: 1; opacity: 0.85; display: block; margin-bottom: 3px; }
+    .appstore .big { font-size: 1.18rem; line-height: 1; font-weight: 600; display: block; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .note { font-size: 0.92rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 40px; }
+
+    footer {
+      border-top: 1px solid var(--rule); padding: 32px 20px;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    footer nav { margin-bottom: 12px; }
+    footer nav a { color: var(--muted); margin: 0 12px; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="band">
+    <div class="inner">
+      <a class="home" href="../"><img src="../images/icon-256.png" alt="" width="32" height="32">Hexreceipt</a>
+      <p class="eyebrow">Guide for Australian employees</p>
+      <h1>How to keep an ATO car logbook</h1>
+      <p class="lede">Twelve weeks of trip records can set your car claim for five years. Here is what the ATO asks for, how to work out your business-use percentage, and when cents per km is the simpler choice.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="summary">
+      <p><strong>The short version</strong></p>
+      <ul>
+        <li>Keep a logbook for at least <strong>12 continuous weeks</strong> that reflect how you normally use the car.</li>
+        <li>Record the odometer at the start and end of the 12 weeks, and every work trip: date, start and end odometer (or the km), and the reason.</li>
+        <li>Business km divided by total km is your <strong>business-use percentage</strong>. You claim that share of your car costs.</li>
+        <li>The logbook is good for <strong>five years</strong>, unless the way you use the car changes.</li>
+      </ul>
+    </div>
+
+    <h2>Two ways to claim a car you use for work</h2>
+    <p>If you use your own car for work (not just driving to and from your workplace), the ATO gives you two methods. You choose one per car, each year.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>Cents per km</th><th>Logbook</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>What you claim</th><td>Work km times a set rate</td><td>Your business-use % of your actual car costs</td></tr>
+          <tr><th>Limit</th><td>5,000 work km per car per year</td><td>No km limit</td></tr>
+          <tr><th>Records</th><td>Show how you worked out your work km, such as a trip diary</td><td>A 12-week logbook, odometer readings, and receipts for your car costs</td></tr>
+          <tr><th>Rate</th><td class="num">88c per km for 2024-25 and 2025-26; 91c for 2026-27</td><td>Not used</td></tr>
+          <tr><th>Usually better for</th><td>Lighter work use, or a cheap car to run</td><td>Heavy work use, over 5,000 km, or high running costs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The cents per km rate covers all your running costs: fuel, servicing, registration, insurance and depreciation. So under that method you can't claim those receipts on top. Under the logbook method, those receipts are exactly what your percentage applies to.</p>
+
+    <h2>Keeping the 12-week logbook</h2>
+
+    <h3>Pick a normal stretch</h3>
+    <p>The 12 weeks must be continuous and broadly representative of your work travel for the whole year. Avoid a period that is unusually busy or quiet, such as one that includes your annual leave. If you only started using the car for work late in the financial year, you can carry the logbook on into the next year to complete the 12 weeks.</p>
+
+    <h3>Record these for the period</h3>
+    <ul>
+      <li>The dates the logbook starts and ends.</li>
+      <li>The odometer reading on the first day and the last day.</li>
+      <li>The total km travelled over the 12 weeks (closing minus opening odometer).</li>
+    </ul>
+
+    <h3>Record these for each work trip</h3>
+    <ul>
+      <li>The date.</li>
+      <li>The odometer at the start and end, or the km travelled.</li>
+      <li>The reason for the trip, such as "Client visit, Parramatta" or "Site inspection".</li>
+    </ul>
+    <p>Write each trip down at the end of the journey, or as soon as you can after it. You don't need to log private driving: it is simply the difference between your total km and your work km.</p>
+
+    <h3>Then, every year you use it</h3>
+    <p>Note the odometer at the start and end of each financial year (1 July and 30 June) you claim with this logbook, and keep receipts for your car costs. Fuel and oil can be worked out from actual receipts, or reasonably estimated from your odometer records.</p>
+
+    <h2>Working out your business-use percentage</h2>
+    <p>Divide the work km you logged in the 12 weeks by the total km driven in the same period, then multiply by 100. Apply that percentage to your car costs for the year.</p>
+
+    <div class="worked" role="group" aria-label="Worked example">
+      <div class="line"><span>Odometer on day one</span><span>46,980 km</span></div>
+      <div class="line"><span>Odometer at the end of week 12</span><span>49,380 km</span></div>
+      <div class="line"><span>Total km in the 12 weeks</span><span>2,400 km</span></div>
+      <div class="line"><span>Work km logged in the same weeks</span><span>1,500 km</span></div>
+      <div class="line total"><span>Business-use percentage</span><span>62.5%</span></div>
+      <div class="line"><span>Car costs for the year</span><span>$8,200.00</span></div>
+      <div class="line total"><span>Logbook claim (62.5% of $8,200)</span><span>$5,125.00</span></div>
+    </div>
+    <p class="muted">For comparison, 1,500 work km every 12 weeks is about 6,500 over the year. Cents per km stops at 5,000 km, so it would give 5,000 times 88c, or $4,400. With lighter driving or a cheaper car the answer can flip, so it pays to run both numbers.</p>
+
+    <h2>How long a logbook lasts</h2>
+    <p>One 12-week logbook can be used for five financial years: the year it starts in and the four after. If your circumstances change, for example you change jobs or move house, and the old logbook no longer reflects your work driving, keep a new one.</p>
+
+    <h2>What doesn't count as a car expense</h2>
+    <ul>
+      <li><strong>Parking and tolls</strong> on work trips aren't part of the car claim. They're claimed separately as work travel, whichever car method you use. Parking at or near your regular workplace doesn't count.</li>
+      <li><strong>Driving between home and your regular workplace</strong> is generally private, even if you do it every day. There are exceptions, such as carrying bulky tools you need for work.</li>
+    </ul>
+
+    <section class="app" aria-labelledby="app-heading">
+      <h2 id="app-heading">Keep your logbook in Hexreceipt</h2>
+      <p>Hexreceipt is an iPhone and iPad app for Australian work deductions, and it keeps your car logbook alongside your receipts.</p>
+      <ul>
+        <li>Log a work trip in seconds from Siri, Control Center or the app icon. Your car, today's date and your last odometer reading are already filled in.</li>
+        <li>Optional reminders at the end of each logbook week, for your closing odometer, and on 30 June.</li>
+        <li>Your business-use percentage worked out for you, with your claim shown both ways, cents per km and logbook, side by side.</li>
+        <li>Your trip log and car receipts go straight into the year-end bundle for your accountant.</li>
+      </ul>
+      <p>Logging trips is free. A one-time Pro unlock works out the claim and generates the bundle. Your data stays in your own iCloud: no account and no tracking.</p>
+      <a class="appstore" href="https://apps.apple.com/app/apple-store/id6792290571?pt=129001486&amp;ct=web-logbook-guide&amp;mt=8" aria-label="Download Hexreceipt on the App Store">
+        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><span class="small">Download on the</span><span class="big">App Store</span></span>
+      </a>
+    </section>
+
+    <p class="note">General information only, not tax advice, current as of November 2026. Rules and rates can change, so check the ATO's pages on the <a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method">logbook method</a> and the <a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method">cents per km method</a>, or ask your tax agent, before you lodge.</p>
+
+  </main>
+
+  <footer>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="mailto:longing-fades.9q@icloud.com">Support</a>
+    </nav>
+    &copy; 2026 Hexreceipt
+  </footer>
+
+</body>
+</html>
