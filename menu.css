@@ -1,9 +1,11 @@
-/* Site menu: a fixed button in the top left corner that opens a small panel
+/* Site menu: a button in the top left corner that opens a small panel
    of the site's pages. Built on <details> so it works without JavaScript;
    menu.js only adds closing on Escape and on a click outside. Colours come
    from the --bg/--fg/--muted/--rule/--card/--accent tokens every page defines. */
 .site-menu {
-  position: fixed;
+  /* Scrolls away with the page rather than floating: a fixed button sat
+     over the text of the long guide on phones. */
+  position: absolute;
   top: 14px;
   left: 14px;
   z-index: 100;
